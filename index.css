@@ -1,0 +1,109 @@
+body {
+    margin: 0;
+    padding: 40px 20px;
+    font-family: Arial, Helvetica, sans-serif;
+    text-align: center;
+    color: white;
+    background: radial-gradient(circle at center, #1f63da 0%, #15479c 40%, #0b1d3a 100%);
+}
+
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+nav {
+    margin-bottom: 25px;
+}
+
+nav a {
+    color: #f4d6a0;
+    text-decoration: none;
+    margin: 0 10px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+h1 {
+    color: #f4d6a0;
+    font-size: 3rem;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+h2, h3 {
+    color: #f4d6a0;
+    font-weight: bold;
+    margin-top: 30px;
+    margin-bottom: 15px;
+}
+
+p {
+    color: white;
+    line-height: 1.6;
+    max-width: 760px;
+    margin: 12px auto;
+    font-weight: 500;
+}
+
+.contact {
+    color: white;
+    font-weight: bold;
+    margin-bottom: 25px;
+}
+
+.section {
+    max-width: 900px;
+    margin: 40px auto;
+}
+
+.about-box {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 35px 30px;
+    background: rgba(10, 20, 45, 0.45);
+    border-radius: 18px;
+}
+
+.venues {
+    list-style-type: disc;
+    display: inline-block;
+    text-align: left;
+    padding-left: 25px;
+    margin: 15px auto;
+    color: white;
+    font-weight: bold;
+}
+
+.venues li {
+    margin: 4px 0;
+}
+
+img {
+    width: 220px;
+    border-radius: 14px;
+    display: block;
+    margin: 20px auto;
+}
+
+a {
+    color: #f4d6a0;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+.contact-link {
+    display: inline-block;
+    margin-top: 8px;
+}
+
+.footer-links {
+    margin-top: 20px;
+}

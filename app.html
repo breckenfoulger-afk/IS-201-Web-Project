@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Songwriter Lyric Generator</title>
+
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            margin: 0;
+            padding: 40px 20px;
+            text-align: center;
+            color: white;
+            background-image: url("images/pic4.jpg");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+        }
+
+        .overlay {
+            max-width: 950px;
+            margin: 0 auto;
+        }
+
+        .top-box {
+            background-color: rgba(20, 66, 44, 0.92);
+            border-radius: 24px;
+            padding: 35px 30px;
+            margin: 0 auto 30px auto;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+        }
+
+        .output-box {
+            background-color: rgba(40, 110, 72, 0.92);
+            border-radius: 24px;
+            padding: 35px 30px;
+            margin: 0 auto;
+            max-width: 700px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+        }
+
+        .nav {
+            margin-bottom: 20px;
+            font-size: 1rem;
+        }
+
+        .nav a {
+            color: #f7f0dc;
+            text-decoration: none;
+            margin: 0 10px;
+        }
+
+        .nav a:hover {
+            text-decoration: underline;
+        }
+
+        h1 {
+            color: #f7f0dc;
+            font-size: 3rem;
+            margin-bottom: 12px;
+        }
+
+        p {
+            line-height: 1.6;
+            font-size: 1.05rem;
+        }
+
+        .controls {
+            margin: 25px 0;
+        }
+
+        label {
+            color: #ffffff;
+            font-weight: bold;
+            margin-right: 6px;
+        }
+
+        select, button {
+            padding: 10px 14px;
+            font-size: 1rem;
+            margin: 8px;
+            border-radius: 10px;
+            border: none;
+        }
+
+        select {
+            background-color: #ffffff;
+            color: #1f1f1f;
+        }
+
+        button {
+            background-color: #f7f0dc;
+            color: #14422c;
+            cursor: pointer;
+            font-weight: bold;
+            padding: 12px 22px;
+        }
+
+        button:hover {
+            transform: scale(1.03);
+            transition: 0.2s;
+        }
+
+        .label {
+            color: #f7f0dc;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-top: 18px;
+            margin-bottom: 8px;
+        }
+
+        .generated-text {
+            font-size: 1.15rem;
+            color: white;
+            margin-bottom: 14px;
+        }
+
+        @media (max-width: 700px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+
+            .top-box,
+            .output-box {
+                padding: 25px 18px;
+            }
+
+            select, button {
+                width: 90%;
+                max-width: 280px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="overlay">
+
+        <div class="top-box">
+            <p class="nav">
+                <a href="index.html">Home</a> |
+                <a href="resume.html">Resume</a> |
+                <a href="scratch.html">My Inspo</a>
+            </p>
+
+            <h1>Songwriter Lyric Generator</h1>
+
+            <p>
+                Choose a mood and a theme, then generate a song idea with a title,
+                opening lyric, and chorus line.
+            </p>
+
+            <div class="controls">
+                <label for="mood">Mood:</label>
+                <select id="mood">
+                    <option value="dreamy">Dreamy</option>
+                    <option value="heartbreak">Heartbreak</option>
+                    <option value="hopeful">Hopeful</option>
+                    <option value="nostalgic">Nostalgic</option>
+                    <option value="confident">Confident</option>
+                </select>
+
+                <label for="theme">Theme:</label>
+                <select id="theme">
+                    <option value="summer">Summer</option>
+                    <option value="midnight">Midnight</option>
+                    <option value="home">Home</option>
+                    <option value="city">City Lights</option>
+                    <option value="goodbye">Goodbye</option>
+                </select>
+
+                <br>
+
+                <button onclick="generateLyrics()">Generate Lyrics</button>
+            </div>
+        </div>
+
+        <div class="output-box">
+            <p class="label">Song Title</p>
+            <p id="titleOutput" class="generated-text">Your title will appear here.</p>
+
+            <p class="label">Opening Line</p>
+            <p id="lineOutput" class="generated-text">Your opening lyric will appear here.</p>
+
+            <p class="label">Chorus Idea</p>
+            <p id="chorusOutput" class="generated-text">Your chorus idea will appear here.</p>
+        </div>
+
+    </div>
+
+    <script>
+        const lyricIdeas = {
+            dreamy: {
+                summer: {
+                    title: "Golden Hour Echoes",
+                    line: "The sun fell soft across your shoulder in July.",
+                    chorus: "We were summer for a second, but I still feel the light."
+                },
+                midnight: {
+                    title: "Moon on the Dashboard",
+                    line: "There was silver on the freeway and your name in my mind.",
+                    chorus: "Midnight keeps your memory glowing where the dark should be."
+                },
+                home: {
+                    title: "Back to You",
+                    line: "Every road bends quiet when it starts to feel like home.",
+                    chorus: "Home was never just a place, it was the way you held me close."
+                },
+                city: {
+                    title: "Neon Reverie",
+                    line: "The city hummed like a secret under our feet.",
+                    chorus: "Under neon skies, I swear we looked like a dream."
+                },
+                goodbye: {
+                    title: "Softest Leaving",
+                    line: "You left like a whisper caught between the sheets.",
+                    chorus: "Some goodbyes don't shatter, they just stay."
+                }
+            },
+            heartbreak: {
+                summer: {
+                    title: "August Left Me",
+                    line: "Your shadow stayed longer than the heat did.",
+                    chorus: "August left me sunburned and alone."
+                },
+                midnight: {
+                    title: "2 A.M. Again",
+                    line: "I still hear your voice when the whole room goes quiet.",
+                    chorus: "It's always 2 a.m. when I miss you most."
+                },
+                home: {
+                    title: "Empty Hallway",
+                    line: "The house still knows the shape of your goodbye.",
+                    chorus: "Even home feels borrowed now that you're gone."
+                },
+                city: {
+                    title: "Streetlights and Smoke",
+                    line: "I got lost where we used to laugh.",
+                    chorus: "Streetlights keep reminding me you used to be here."
+                },
+                goodbye: {
+                    title: "Last Thing You Said",
+                    line: "I replay the last thing you said like it might change.",
+                    chorus: "Goodbye keeps echoing longer than love did."
+                }
+            },
+            hopeful: {
+                summer: {
+                    title: "Open Window",
+                    line: "I can feel something good coming in with the breeze.",
+                    chorus: "Maybe this is the season I finally bloom."
+                },
+                midnight: {
+                    title: "After the Dark",
+                    line: "Even the stars look closer when I believe again.",
+                    chorus: "After the dark, I know the light still comes."
+                },
+                home: {
+                    title: "Little by Little",
+                    line: "I am building something soft and strong inside these walls.",
+                    chorus: "Little by little, life is finding me again."
+                },
+                city: {
+                    title: "Bright Side of Town",
+                    line: "I found hope in the noise and the headlights tonight.",
+                    chorus: "There is a bright side somewhere in this town."
+                },
+                goodbye: {
+                    title: "What Comes Next",
+                    line: "Maybe endings are just doors in better lighting.",
+                    chorus: "If you had to leave, maybe I get to begin."
+                }
+            },
+            nostalgic: {
+                summer: {
+                    title: "Polaroid Heat",
+                    line: "We were barefoot in the driveway, laughing like time was slow.",
+                    chorus: "I still keep that summer folded in my chest."
+                },
+                midnight: {
+                    title: "Old Songs at Midnight",
+                    line: "The radio found our memory before I did.",
+                    chorus: "Old songs make the night feel younger somehow."
+                },
+                home: {
+                    title: "Same Front Porch",
+                    line: "The porch light still glows like nobody ever left.",
+                    chorus: "Some memories never move out of home."
+                },
+                city: {
+                    title: "Downtown Then",
+                    line: "That corner still looks like we might turn it together.",
+                    chorus: "Downtown then felt bigger because we were there."
+                },
+                goodbye: {
+                    title: "Before You Went",
+                    line: "I miss the version of me that still had one more day.",
+                    chorus: "Before you went, I thought forever was honest."
+                }
+            },
+            confident: {
+                summer: {
+                    title: "Sunset on Purpose",
+                    line: "I walk in like the whole sky learned my color.",
+                    chorus: "I was never too much, you just saw me too late."
+                },
+                midnight: {
+                    title: "Velvet Fire",
+                    line: "Midnight looks better when I own it.",
+                    chorus: "I light up the dark without asking."
+                },
+                home: {
+                    title: "Built My Own Name",
+                    line: "I made a life that sounds like me.",
+                    chorus: "I became the home I was looking for."
+                },
+                city: {
+                    title: "Main Character Energy",
+                    line: "The city keeps up when I step into it.",
+                    chorus: "Watch me turn these streetlights into a stage."
+                },
+                goodbye: {
+                    title: "Thank You, Next Chapter",
+                    line: "You leaving taught me how strong my voice could get.",
+                    chorus: "Goodbye looks good on me now."
+                }
+            }
+        };
+
+        function generateLyrics() {
+            const mood = document.getElementById("mood").value;
+            const theme = document.getElementById("theme").value;
+            const result = lyricIdeas[mood][theme];
+
+            document.getElementById("titleOutput").textContent = result.title;
+            document.getElementById("lineOutput").textContent = result.line;
+            document.getElementById("chorusOutput").textContent = result.chorus;
+        }
+    </script>
+</body>
+</html>
